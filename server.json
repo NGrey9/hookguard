@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NGrey9/hookguard",
+  "title": "HookGuard",
+  "description": "Local webhook signature verifier (7 schemes), static handler security auditor & chaos planner.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ngrey9.github.io/hookguard/",
+  "repository": {
+    "url": "https://github.com/NGrey9/hookguard",
+    "source": "github",
+    "id": "1516643425"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/ngrey9/hookguard:v1.0.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

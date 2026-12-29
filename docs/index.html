@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>HookGuard v1.0.0 — Offline Webhook Security Auditor &amp; Verifier</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <img src="./favicon.svg" alt="HookGuard logo">
+        <span>HookGuard v1.0.0</span>
+      </div>
+      <div class="badge-row">
+        <span class="pill pill-ok">100% Offline &middot; CSP connect-src 'none'</span>
+        <span class="pill pill-accent">0 Dependencies &middot; Node 24 + MCP stdio</span>
+        <a class="pill" href="https://github.com/NGrey9/hookguard" target="_blank" rel="noopener noreferrer">GitHub MIT</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Local-First Webhook Signature, Replay-Window, Idempotency &amp; Chaos Security Workbench</h1>
+      <p>Verify 7 production webhook schemes with pure-JS RFC 4231 HMAC-SHA256, audit Express/Next.js/FastAPI handlers in linear time, and design localhost-only chaos &amp; idempotency tests — without ever sending a signing secret to a cloud proxy.</p>
+    </section>
+
+    <nav class="tab-nav" aria-label="HookGuard Workbench Tabs">
+      <button type="button" class="tab-btn active" id="tab-verify" data-tab="panel-verify">1. Signature Verifier &amp; Signer</button>
+      <button type="button" class="tab-btn" id="tab-audit" data-tab="panel-audit">2. Handler Security Auditor</button>
+      <button type="button" class="tab-btn" id="tab-chaos" data-tab="panel-chaos">3. Chaos &amp; Idempotency Blueprint</button>
+      <button type="button" class="tab-btn" id="tab-plans" data-tab="panel-plans">4. Customizable Plans</button>
+    </nav>
+
+    <!-- TAB 1: Signature Verifier & Signer -->
+    <section class="tab-panel active" id="panel-verify">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Verification Status</div>
+          <div class="kpi-value status-pass" id="verify-status-kpi">VERIFIED</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Active Scheme</div>
+          <div class="kpi-value" id="verify-scheme-kpi">stripe</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Replay Age</div>
+          <div class="kpi-value" id="verify-age-kpi">0s / 300s</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Crypto Engine</div>
+          <div class="kpi-value">Pure-JS HMAC-256</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Sign &amp; Verify Inputs</h2>
+          <div class="field">
+            <label for="verify-scheme">Webhook Scheme (7 Production Schemes)</label>
+            <select id="verify-scheme">
+              <option value="stripe">Stripe (Stripe-Signature: t=...,v1=...)</option>
+              <option value="standard-webhooks">Standard Webhooks / Polar.sh / Svix / Clerk (whsec_)</option>
+              <option value="github">GitHub (X-Hub-Signature-256: sha256=...)</option>
+              <option value="shopify">Shopify (X-Shopify-Hmac-Sha256: base64)</option>
+              <option value="slack">Slack (X-Slack-Signature: v0=...)</option>
+              <option value="linear">Linear (Linear-Signature: hex)</option>
+              <option value="generic">Generic HMAC-SHA256 (X-Webhook-Signature)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="verify-secret">Signing Secret (stays 100% in browser memory)</label>
+            <input type="text" id="verify-secret" value="whsec_c2VjcmV0X2hvb2tndWFyZF9kZW1vXzIwMjY=">
+          </div>
+          <div class="field">
+            <label for="verify-tolerance">Replay Tolerance (seconds)</label>
+            <input type="number" id="verify-tolerance" value="300" min="1" max="86400">
+          </div>
+          <div class="field">
+            <label for="verify-body">Raw Request Body (exact bytes)</label>
+            <textarea id="verify-body">{"id":"evt_hg_1001","type":"checkout.session.completed","amount":1900,"currency":"usd"}</textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-sign-verify">Sign &amp; Verify</button>
+            <button type="button" class="btn btn-danger" id="btn-tamper-byte">Tamper 1 Byte</button>
+            <button type="button" class="btn btn-warn" id="btn-stale-replay">Simulate Stale Replay (-900s)</button>
+            <button type="button" class="btn" id="btn-mutate-raw">Simulate Raw-Body Mutation</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Headers &amp; Diagnostic Result</h2>
+          <div class="field">
+            <label for="verify-headers">HTTP Headers JSON (editable)</label>
+            <textarea id="verify-headers"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btn-verify-only">Re-Verify Current Headers</button>
+          </div>
+          <div class="field">
+            <label>Diagnostic Output</label>
+            <pre class="code-box" id="verify-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Handler Security Auditor -->
+    <section class="tab-panel" id="panel-audit">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Audit Verdict</div>
+          <div class="kpi-value status-block" id="audit-verdict-kpi">BLOCK</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Findings</div>
+          <div class="kpi-value" id="audit-total-kpi">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Critical / High</div>
+          <div class="kpi-value" id="audit-crit-high-kpi">0 / 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Scan Time (O(n))</div>
+          <div class="kpi-value" id="audit-time-kpi">0.0 ms</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Webhook Handler Source Code</h2>
+          <div class="btn-row">
+            <button type="button" class="btn btn-danger" id="fixture-vuln-express">Vulnerable Express</button>
+            <button type="button" class="btn btn-primary" id="fixture-hardened-express">Hardened Express</button>
+            <button type="button" class="btn btn-warn" id="fixture-vuln-fastapi">Vulnerable FastAPI</button>
+          </div>
+          <div class="field">
+            <label for="audit-profile">Policy Profile</label>
+            <select id="audit-profile">
+              <option value="solo-dev">solo-dev (Fail on CRITICAL)</option>
+              <option value="agency-client" selected>agency-client (Fail on CRITICAL, HIGH)</option>
+              <option value="ecommerce-billing">ecommerce-billing (Fail on CRITICAL, HIGH, &lt;=180s replay)</option>
+              <option value="ci-strict-gate">ci-strict-gate (Fail on CRITICAL, HIGH, MEDIUM)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="audit-code">Source Code (Node / Express / Next.js / Fastify / Python / Go)</label>
+            <textarea id="audit-code" rows="14"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-run-audit">Run Static Audit</button>
+            <button type="button" class="btn" id="btn-dl-sarif">Download SARIF 2.1.0</button>
+            <button type="button" class="btn" id="btn-dl-csv">Download CWE-1236 CSV</button>
+            <button type="button" class="btn" id="btn-dl-json">Download JSON</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Detected Security Findings (<span id="audit-count-label">0</span>)</h2>
+          <div class="findings-list" id="audit-findings-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Chaos & Idempotency Blueprint -->
+    <section class="tab-panel" id="panel-chaos">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Resilience Score</div>
+          <div class="kpi-value status-pass" id="chaos-score-kpi">100 / 100</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Grade</div>
+          <div class="kpi-value" id="chaos-grade-kpi">A</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Gate Verdict</div>
+          <div class="kpi-value status-pass" id="chaos-verdict-kpi">PASS</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">SSRF Guard</div>
+          <div class="kpi-value">Loopback Only</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>6-Scenario Localhost Suite Designer</h2>
+          <div class="field">
+            <label for="chaos-url">Loopback Target URL (127.0.0.1 / [::1] / localhost only)</label>
+            <input type="text" id="chaos-url" value="http://127.0.0.1:8787/webhooks/stripe">
+          </div>
+          <div class="field">
+            <label for="chaos-scheme">Scheme</label>
+            <select id="chaos-scheme">
+              <option value="stripe">stripe</option>
+              <option value="standard-webhooks">standard-webhooks</option>
+              <option value="github">github</option>
+              <option value="shopify">shopify</option>
+              <option value="slack">slack</option>
+              <option value="linear">linear</option>
+              <option value="generic">generic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="chaos-secret">Local Test Secret</label>
+            <input type="text" id="chaos-secret" value="whsec_local_chaos_test_secret">
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-chaos-all-pass">Simulate Hardened (100/100)</button>
+            <button type="button" class="btn btn-danger" id="btn-chaos-vuln">Simulate Vulnerable (20/100)</button>
+            <button type="button" class="btn" id="btn-copy-cli">Copy CLI Command</button>
+          </div>
+          <div id="chaos-scenarios-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>CLI Command &amp; Deterministic Plan Preview</h2>
+          <div class="field">
+            <label>Run Locally (Node 24+, Zero Install)</label>
+            <pre class="code-box" id="chaos-cli-preview"></pre>
+          </div>
+          <div class="field">
+            <label>MCP Tool Call (`hookguard_generate_chaos_plan`)</label>
+            <pre class="code-box" id="chaos-plan-preview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Customizable Plans -->
+    <section class="tab-panel" id="panel-plans">
+      <div class="grid-4">
+        <div class="plan-card">
+          <div>
+            <span class="pill">MIT Open Core</span>
+            <div class="plan-price">$0</div>
+            <p class="scenario-desc">Complete local verifier, 7 schemes, static auditor, loopback chaos runner, MCP server &amp; offline workbench.</p>
+            <ul class="plan-list">
+              <li>Zero runtime/dev dependencies</li>
+              <li>Pure-JS RFC 4231 HMAC-SHA256</li>
+              <li>SARIF 2.1.0 + CWE-1236 CSV</li>
+              <li>Native stdio MCP server (3 tools)</li>
+            </ul>
+          </div>
+          <a class="plan-cta" href="https://github.com/NGrey9/hookguard" target="_blank" rel="noopener noreferrer">Clone on GitHub (MIT)</a>
+        </div>
+
+        <div class="plan-card">
+          <div>
+            <span class="pill pill-accent">Solo Dev Pack</span>
+            <div class="plan-price">$9 <span class="scenario-desc">one-time</span></div>
+            <p class="scenario-desc">Drop-in hardened webhook middleware templates so you never write fragile verification code again.</p>
+            <ul class="plan-list">
+              <li>Express, Next.js App Router, Fastify &amp; FastAPI middleware</li>
+              <li>SQLite &amp; Redis idempotency ledgers</li>
+              <li>Raw-body capture guards</li>
+              <li>Claude Code &amp; Cursor MCP configs</li>
+            </ul>
+          </div>
+          <a class="plan-cta" href="https://buy.polar.sh/polar_cl_SCZ6ZLmC8eRfGQ1fe49DccxICfYUJ3kukCEWi1QSbQL" target="_blank" rel="noopener noreferrer" data-tier="solo">Buy Solo Dev Pack ($9)</a>
+        </div>
+
+        <div class="plan-card featured">
+          <div>
+            <span class="pill pill-ok">Agency Multi-Client Pack</span>
+            <div class="plan-price">$19 <span class="scenario-desc">one-time</span></div>
+            <p class="scenario-desc">Audit unlimited client webhook endpoints with branded deliverables and n8n dead-letter recovery.</p>
+            <ul class="plan-list">
+              <li>Everything in Solo Dev Pack</li>
+              <li>Multi-client batch resilience auditor</li>
+              <li>Branded printable HTML + CWE-1236 CSV report</li>
+              <li>n8n dead-letter + signature sub-workflow</li>
+              <li>Shopify / Stripe / Polar checklists</li>
+            </ul>
+          </div>
+          <a class="plan-cta primary" href="https://buy.polar.sh/polar_cl_duoVpgA2BjqWziYoAp2i1WjfDuYfGk7MzcrnY4VG8y6" target="_blank" rel="noopener noreferrer" data-tier="agency">Buy Agency Pack ($19)</a>
+        </div>
+
+        <div class="plan-card">
+          <div>
+            <span class="pill pill-accent">Startup CI &amp; Compliance</span>
+            <div class="plan-price">$39 <span class="scenario-desc">one-time</span></div>
+            <p class="scenario-desc">Enforce webhook security in CI/CD with SHA-pinned SARIF gates, Postgres outbox SQL &amp; SOC 2 evidence.</p>
+            <ul class="plan-list">
+              <li>Everything in Agency Pack</li>
+              <li>40-hex SHA-pinned GitHub Actions SARIF gate</li>
+              <li>PostgreSQL transactional outbox &amp; idempotency SQL</li>
+              <li>Custom webhook scheme rule compiler</li>
+              <li>PCI / SOC 2 webhook audit evidence pack</li>
+            </ul>
+          </div>
+          <a class="plan-cta" href="https://buy.polar.sh/polar_cl_uolJvjcmuBO3twa6qvjjBTvs0hTohrnmh8tFA1wk5xr" target="_blank" rel="noopener noreferrer" data-tier="team">Buy Startup CI Pack ($39)</a>
+        </div>
+      </div>
+
+      <div class="bundle-banner">
+        <div>
+          <strong>VeriStack Studio All-in-One Bundle ($49 one-time)</strong>
+          <div class="scenario-desc">Instant access to all VeriStack security &amp; DevOps Pro Packs with 14-day refund guarantee. Manage receipts anytime in the <a href="https://polar.sh/ngrey9-studio/portal" target="_blank" rel="noopener noreferrer">Polar Customer Portal</a>.</div>
+        </div>
+        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC" target="_blank" rel="noopener noreferrer">Get $49 All-in-One Bundle</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>HookGuard v1.0.0 &middot; MIT Open Core &middot; Built by VeriStack Studio (NGrey9) &middot; Zero telemetry, 100% local execution.</div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="https://polar.sh/ngrey9-studio/portal" target="_blank" rel="noopener noreferrer">Polar Customer Portal</a>
+        <a href="https://github.com/NGrey9/hookguard" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

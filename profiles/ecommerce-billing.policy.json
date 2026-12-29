@@ -1,0 +1,17 @@
+{
+  "id": "ecommerce-billing",
+  "name": "Ecommerce & Billing",
+  "description": "Strict Stripe/Shopify/Polar billing posture enforcing idempotency ledgers, <=180s replay windows, and zero raw-body drift.",
+  "failOnSeverities": ["CRITICAL", "HIGH"],
+  "enabledRules": [
+    "HG-SIG-001",
+    "HG-RAW-001",
+    "HG-RPL-001",
+    "HG-IDM-001",
+    "HG-ERR-001",
+    "HG-SSRF-001",
+    "HG-LOG-001"
+  ],
+  "maxReplayWindowSec": 180,
+  "requireIdempotency": true
+}

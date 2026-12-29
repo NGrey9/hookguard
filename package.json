@@ -1,0 +1,54 @@
+{
+  "name": "@veristack/hookguard",
+  "version": "1.0.0",
+  "description": "HookGuard — Local-first, zero-dependency Webhook Signature, Replay-Window, Idempotency & Chaos Security Auditor + Official MCP stdio Server.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Nguyen Thanh Nhan / VeriStack Studio (NGrey9)",
+    "email": "nguyennhanqng123@gmail.com",
+    "url": "https://ngrey9.github.io/veristack-studio/"
+  },
+  "homepage": "https://ngrey9.github.io/hookguard/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/hookguard.git"
+  },
+  "keywords": [
+    "webhook",
+    "webhook-security",
+    "hmac-sha256",
+    "stripe-webhook",
+    "standard-webhooks",
+    "polar",
+    "svix",
+    "idempotency",
+    "replay-attack",
+    "sarif",
+    "mcp",
+    "appsec",
+    "local-first",
+    "veristack"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cli": "./src/cli.ts",
+    "./mcp": "./src/mcp-server.ts"
+  },
+  "bin": {
+    "hookguard": "./src/cli.ts"
+  },
+  "scripts": {
+    "cli": "node src/cli.ts",
+    "mcp": "node src/mcp-server.ts",
+    "test:unit": "node --no-warnings=ExperimentalWarning --test tests/hookguard-core.test.ts tests/chaos-and-mcp.test.ts tests/docs-and-hygiene.test.mjs",
+    "test:browser": "python tests/playwright-subpath-audit.py",
+    "test": "node --no-warnings=ExperimentalWarning --test tests/hookguard-core.test.ts tests/chaos-and-mcp.test.ts tests/docs-and-hygiene.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

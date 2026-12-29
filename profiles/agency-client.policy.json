@@ -1,0 +1,17 @@
+{
+  "id": "agency-client",
+  "name": "Agency Client",
+  "description": "Client-delivery baseline blocking CRITICAL and HIGH findings including missing replay windows, idempotency, and secret logging.",
+  "failOnSeverities": ["CRITICAL", "HIGH"],
+  "enabledRules": [
+    "HG-SIG-001",
+    "HG-RAW-001",
+    "HG-RPL-001",
+    "HG-IDM-001",
+    "HG-ERR-001",
+    "HG-SSRF-001",
+    "HG-LOG-001"
+  ],
+  "maxReplayWindowSec": 300,
+  "requireIdempotency": true
+}

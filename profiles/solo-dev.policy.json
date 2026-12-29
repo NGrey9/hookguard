@@ -1,0 +1,17 @@
+{
+  "id": "solo-dev",
+  "name": "Solo Dev",
+  "description": "Fast local guardrails blocking critical signature, raw-body, and SSRF vulnerabilities while warning on replay/idempotency.",
+  "failOnSeverities": ["CRITICAL"],
+  "enabledRules": [
+    "HG-SIG-001",
+    "HG-RAW-001",
+    "HG-RPL-001",
+    "HG-IDM-001",
+    "HG-ERR-001",
+    "HG-SSRF-001",
+    "HG-LOG-001"
+  ],
+  "maxReplayWindowSec": 300,
+  "requireIdempotency": true
+}
