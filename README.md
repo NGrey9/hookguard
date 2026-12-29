@@ -1,5 +1,7 @@
 # HookGuard v1.0.0
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ngrey9-hookguard-46214a9d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ngrey9-hookguard-46214a9d)
+
 **Zero-dependency, local-first Webhook Signature Verifier, Replay-Window & Idempotency Static Auditor, Loopback Chaos Runner, Official MCP `stdio` Server (`io.github.NGrey9/hookguard`), and 100% Offline Browser Workbench.**
 
 Replace `$50–$500/mo` cloud webhook proxy SaaS with a deterministic local security engine that never sends your signing secrets or payloads over the network.
