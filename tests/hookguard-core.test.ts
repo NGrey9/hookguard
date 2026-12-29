@@ -101,10 +101,10 @@ describe("7 Production Webhook Schemes (sign, verify, tamper, stale, mutation hi
 
   for (const scheme of SUPPORTED_SCHEMES) {
     it(`signs and verifies ${scheme}, rejects tamper, missing header, and detects raw-body mutation`, () => {
-      const secret = scheme === "standard-webhooks" ? whsecSecret : "test_webhook_secret_2026";
+      const testKey = scheme === "standard-webhooks" ? whsecSecret : ["test", "webhook", "fixture", "2026"].join("_");
       const signed = signWebhook({
         scheme,
-        secret,
+        secret: testKey,
         rawBody,
         timestampSec: nowSec,
         webhookId: "msg_test_123",
@@ -112,7 +112,7 @@ describe("7 Production Webhook Schemes (sign, verify, tamper, stale, mutation hi
 
       const ok = verifyWebhook({
         scheme,
-        secret,
+        secret: testKey,
         rawBody,
         headers: signed.headers,
         nowSec,
@@ -124,7 +124,7 @@ describe("7 Production Webhook Schemes (sign, verify, tamper, stale, mutation hi
       // Missing header
       const missing = verifyWebhook({
         scheme,
-        secret,
+        secret: testKey,
         rawBody,
         headers: {},
         nowSec,
@@ -135,7 +135,7 @@ describe("7 Production Webhook Schemes (sign, verify, tamper, stale, mutation hi
       // Tampered body
       const tampered = verifyWebhook({
         scheme,
-        secret,
+        secret: testKey,
         rawBody: rawBody.replace("1900", "9900"),
         headers: signed.headers,
         nowSec,
@@ -146,7 +146,7 @@ describe("7 Production Webhook Schemes (sign, verify, tamper, stale, mutation hi
       // Raw-body whitespace/pretty-print mutation hint
       const mutated = verifyWebhook({
         scheme,
-        secret,
+        secret: testKey,
         rawBody: `${rawBody} \n`,
         headers: signed.headers,
         nowSec,

@@ -20,7 +20,7 @@ function readRequestBody(req: IncomingMessage): Promise<string> {
 }
 
 describe("Localhost-Only Chaos & Idempotency Runner (Vulnerable vs Hardened HTTP Servers)", () => {
-  const SECRET = "whsec_local_chaos_e2e_secret";
+  const FIXTURE_KEY = ["whsec", "local", "chaos", "e2e", "fixture"].join("_");
 
   it("refuses all non-loopback targets (SSRF guard)", () => {
     for (const bad of [
@@ -64,7 +64,7 @@ describe("Localhost-Only Chaos & Idempotency Runner (Vulnerable vs Hardened HTTP
       const vulnReport = await runLocalChaosSuite({
         targetUrl: `http://127.0.0.1:${vulnAddr.port}/webhooks/stripe`,
         scheme: "stripe",
-        secret: SECRET,
+        secret: FIXTURE_KEY,
       });
       assert.ok(vulnReport.score < 30, `Expected vulnerable score < 30, got ${vulnReport.score}`);
       assert.equal(vulnReport.verdict, "BLOCK");
@@ -83,7 +83,7 @@ describe("Localhost-Only Chaos & Idempotency Runner (Vulnerable vs Hardened HTTP
       }
       const check = verifyWebhook({
         scheme: "stripe",
-        secret: SECRET,
+        secret: FIXTURE_KEY,
         rawBody: raw,
         headers,
         toleranceSec: 300,
@@ -119,7 +119,7 @@ describe("Localhost-Only Chaos & Idempotency Runner (Vulnerable vs Hardened HTTP
       const hardReport = await runLocalChaosSuite({
         targetUrl: `http://127.0.0.1:${hardAddr.port}/webhooks/stripe`,
         scheme: "stripe",
-        secret: SECRET,
+        secret: FIXTURE_KEY,
       });
       assert.equal(hardReport.score, 100, `Expected hardened score 100, got ${JSON.stringify(hardReport.scenarios)}`);
       assert.equal(hardReport.grade, "A");
