@@ -1,0 +1,51 @@
+# HookGuard v1.0.0
+
+> Local-first, zero-dependency Webhook Signature Verifier (7 production HMAC-SHA256 schemes), linear-time `O(n)` static webhook handler security auditor (7 `HG-*` rules, SARIF 2.1.0 & CWE-1236 CSV), loopback-only 6-scenario idempotency & chaos test runner, native `stdio` MCP server, and 4-tab Strict-CSP offline browser workbench.
+
+## Canonical Links & Distribution
+
+- [Offline Strict-CSP Workbench](https://ngrey9.github.io/hookguard/): 4-tab browser webhook security workbench (`connect-src 'none'`, 0 telemetry, signing secrets never leave browser memory)
+- [MIT Open-Source Repository](https://github.com/NGrey9/hookguard): Zero runtime or dev dependencies (`Node.js >= 24`, Release `v1.0.0`: `https://github.com/NGrey9/hookguard/releases/tag/v1.0.0`)
+- **Official MCP Registry Namespace:** `io.github.NGrey9/hookguard`
+- **Public GHCR OCI Image:** `ghcr.io/ngrey9/hookguard:v1.0.0` (non-root Alpine container, default `stdio` MCP transport)
+- **MCP `stdio` Tools (2025-03-26):** `hookguard_verify_signature`, `hookguard_audit_handler`, `hookguard_generate_chaos_plan`
+- [Privacy Policy](https://ngrey9.github.io/hookguard/privacy.html) · [Terms of Service](https://ngrey9.github.io/hookguard/terms.html) · [14-Day Refund Policy](https://ngrey9.github.io/hookguard/refund.html)
+
+## CLI & Air-Gapped Container Commands
+
+```bash
+# 1. Audit webhook handler code for 7 HG-* vulnerabilities (exit 0 = PASS, exit 2 = BLOCK)
+node src/cli.ts audit fixtures/vulnerable-express-webhook.ts --profile agency-client --format md
+node src/cli.ts audit fixtures/hardened-express-webhook.ts --profile ci-strict-gate --format sarif
+
+# 2. Run 6-scenario loopback-only chaos & idempotency suite (strictly 127.0.0.1 / [::1] / localhost)
+node src/cli.ts chaos --url http://127.0.0.1:8787/webhooks/stripe --scheme stripe --secret local_test_key
+
+# 3. Run native stdio MCP server locally or air-gapped via GHCR OCI
+node src/mcp-server.ts
+docker run -i --rm --network none ghcr.io/ngrey9/hookguard:v1.0.0
+```
+
+## Empirical Verification & Benchmarks
+
+- **Runtime Dependencies:** `0` (`"dependencies": {}`, `"devDependencies": {}`)
+- **7 Production HMAC-SHA256 Schemes (Pure-JS RFC 4231 + Constant-Time Compare):** Stripe (`Stripe-Signature`), Standard Webhooks / Polar.sh / Svix / Clerk (`webhook-signature`), GitHub (`X-Hub-Signature-256`), Shopify (`X-Shopify-Hmac-Sha256`), Slack (`X-Slack-Signature`), Linear (`Linear-Signature`), Generic HMAC-SHA256
+- **Linear-Time Static Audit Performance:** 7 `HG-*` rules (`HG-SIG-001`, `HG-RAW-001`, `HG-RPL-001`, `HG-IDM-001`, `HG-ERR-001`, `HG-SSRF-001`, `HG-LOG-001`) execute in strictly `O(n)` time (`100,000`-character adversarial handler scanned in `<50 ms`, empirical ~`5 ms`)
+- **Chaos Resilience Score:** Loopback-only 6-scenario suite scores vulnerable handlers `20 / 100` (`BLOCK`) and hardened idempotent handlers `100 / 100` (`Grade A`, `PASS`)
+- **Automated Test Suite:** `npm test` (27/27 RFC 4231 crypto parity, 7-scheme verification, static auditor, loopback chaos, live stdio MCP E2E & Strict-CSP hygiene tests) + Playwright Chromium subpath audit (`desktop-1440` & `mobile-390`, `0px` overflow, `XSS=None`)
+
+## Commercial Pro Packs (Polar.sh Merchant of Record · USD · 14-Day Refund)
+
+MIT Open Core stays `$0` forever. Optional commercial Pro Packs (instant License Key + reproducible SHA-256 verified `.zip` archive via [Polar.sh Customer Portal](https://polar.sh/ngrey9-studio/portal)):
+
+- **Solo Dev Pack (`$9` one-time · `HGUARD-SOLO-`, 3 activations):** `https://buy.polar.sh/polar_cl_SCZ6ZLmC8eRfGQ1fe49DccxICfYUJ3kukCEWi1QSbQL` (Express/Next.js/Fastify/FastAPI middleware, SQLite/Redis idempotency ledgers, raw-body guards)
+- **Agency Multi-Client Pack (`$19` one-time · `HGUARD-AGENCY-`, 10 activations):** `https://buy.polar.sh/polar_cl_duoVpgA2BjqWziYoAp2i1WjfDuYfGk7MzcrnY4VG8y6` (batch multi-client auditor, branded HTML + CWE-1236 CSV, n8n dead-letter recovery workflow)
+- **Startup CI & Compliance Pack (`$39` one-time · `HGUARD-TEAM-`, 50 activations):** `https://buy.polar.sh/polar_cl_uolJvjcmuBO3twa6qvjjBTvs0hTohrnmh8tFA1wk5xr` (40-hex SHA-pinned GitHub Actions SARIF gate, Postgres outbox SQL, PCI/SOC 2 evidence pack)
+- **VeriStack Studio All-in-One Bundle (`$49` one-time):** `https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC`
+
+## VeriStack 4-Pillar Local Guardrail Suite
+
+- [BurnClamp](https://ngrey9.github.io/burnclamp/) (`io.github.NGrey9/burnclamp`): Local AI Agent & MCP FinOps Circuit-Breaker, `BigInt` Micro-USD Ledger & Bloat X-Ray
+- [PinFence](https://ngrey9.github.io/pinfence/) (`io.github.NGrey9/pinfence`): MCP Tool-Poisoning Scanner, `O(n)` Tag-Block Unicode Decoder & SHA-256 `mcp.lock.json` Verifier
+- [RowFence](https://ngrey9.github.io/rowfence/) (`io.github.NGrey9/rowfence`): 12-Rule PostgreSQL & Supabase RLS Auditor, 4×4 Tenant Matrix & pgTAP Generator
+- [VeriStack Studio Catalog](https://ngrey9.github.io/veristack-studio/): Full catalog of 8 Official MCP Registry servers, 14 local-first commercial kits & `.well-known/ai-catalog.json`

@@ -63,3 +63,18 @@ npm test
 - **[$19 Agency Multi-Client Pack](https://buy.polar.sh/polar_cl_duoVpgA2BjqWziYoAp2i1WjfDuYfGk7MzcrnY4VG8y6):** Everything in Solo + multi-client batch resilience auditor (branded printable HTML + CWE-1236 CSV), n8n dead-letter & signature sub-workflow, and Shopify/Stripe/Polar checklists (`HGUARD-AGENCY-`, 10 activations).
 - **[$39 Startup CI & Compliance Pack](https://buy.polar.sh/polar_cl_uolJvjcmuBO3twa6qvjjBTvs0hTohrnmh8tFA1wk5xr):** Everything in Agency + SHA-pinned GitHub Actions SARIF webhook CI gate, PostgreSQL transactional outbox/idempotency migration SQL, custom scheme rule compiler, and PCI/SOC 2 audit evidence pack (`HGUARD-TEAM-`, 50 activations).
 - **[$49 All-in-One VeriStack Bundle](https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC):** Instant access to all VeriStack Pro Packs. Manage orders via [Polar Customer Portal](https://polar.sh/ngrey9-studio/portal).
+
+---
+
+## VeriStack 4-Pillar Local Guardrail Suite
+
+All 4 local-first guardrails run with **0 runtime dependencies**, **Node.js 24+**, **Strict CSP offline browser workbenches**, **MIT Open Core**, and verified **Official MCP Registry** (`io.github.NGrey9/*`) + **GHCR** OCI images:
+
+| Pillar | Focus | Offline Workbench | GitHub & Official MCP Registry |
+| :--- | :--- | :--- | :--- |
+| **BurnClamp** | AI Agent & MCP FinOps · `BigInt` Micro-USD · Bloat X-Ray | [ngrey9.github.io/burnclamp/](https://ngrey9.github.io/burnclamp/) | [NGrey9/burnclamp](https://github.com/NGrey9/burnclamp) (`io.github.NGrey9/burnclamp`) |
+| **PinFence** | MCP Tool-Poisoning · `O(n)` Tag-Block Decoder · `mcp.lock.json` | [ngrey9.github.io/pinfence/](https://ngrey9.github.io/pinfence/) | [NGrey9/pinfence](https://github.com/NGrey9/pinfence) (`io.github.NGrey9/pinfence`) |
+| **HookGuard** *(this repo)* | 7-Scheme RFC 4231 HMAC Verifier · `20->100` Loopback Chaos | [ngrey9.github.io/hookguard/](https://ngrey9.github.io/hookguard/) | `io.github.NGrey9/hookguard` |
+| **RowFence** | 12 Postgres/Supabase RLS Rules · 4×4 Matrix · pgTAP Gen | [ngrey9.github.io/rowfence/](https://ngrey9.github.io/rowfence/) | [NGrey9/rowfence](https://github.com/NGrey9/rowfence) (`io.github.NGrey9/rowfence`) |
+
+Explore all 14 local-first kits & 8 Official MCP Registry servers at **[VeriStack Studio](https://ngrey9.github.io/veristack-studio/)** or save `$48` with the **[$49 All-in-One Bundle (Polar.sh)](https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC)**.

@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <title>HookGuard v1.0.0 — Offline Webhook Security Auditor &amp; Verifier</title>
+  <meta name="description" content="Verify 7 production HMAC-SHA256 webhook schemes (Stripe, Standard Webhooks/Polar/Svix, GitHub, Shopify, Slack, Linear, Generic), run O(n) static handler audits, and score loopback idempotency chaos 100% offline.">
+  <meta property="og:title" content="HookGuard v1.0.0 — Local Webhook Signature, Replay &amp; Chaos Auditor">
+  <meta property="og:description" content="0 deps · 7 RFC 4231 HMAC-SHA256 schemes · O(n) static handler auditor (7 HG-* rules, SARIF 2.1.0) · 20->100 loopback chaos runner. MIT Open Core + Strict-CSP offline workbench.">
+  <meta property="og:image" content="https://ngrey9.github.io/hookguard/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HookGuard — 7 HMAC Schemes, 20 to 100 Chaos Score, 0 Deps MIT">
+  <meta property="og:url" content="https://ngrey9.github.io/hookguard/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HookGuard — Local Webhook Signature, Replay &amp; Chaos Auditor">
+  <meta name="twitter:description" content="7 RFC 4231 HMAC schemes · 20->100 loopback chaos score · O(n) static handler auditor · SARIF 2.1.0 · MIT.">
+  <meta name="twitter:image" content="https://ngrey9.github.io/hookguard/og-card.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -310,6 +323,48 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      <nav class="suite-strip" aria-label="VeriStack 4-Pillar Local Guardrail Suite">
+        <div class="suite-head">
+          <div>
+            <span class="suite-title">VeriStack 4-Pillar Local Guardrail Suite</span>
+            <span class="suite-sub">0 Deps &middot; Node 24 &middot; Official MCP Registry &middot; Strict CSP Offline</span>
+          </div>
+          <div class="suite-head-actions">
+            <a class="suite-pill-link" href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio Catalog ↗</a>
+            <a class="suite-pill-link suite-pill-bundle" href="https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC" target="_blank" rel="noopener noreferrer">$49 All-in-One Bundle ↗</a>
+          </div>
+        </div>
+        <div class="suite-grid">
+          <a class="suite-card" href="https://ngrey9.github.io/burnclamp/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">BurnClamp ↗</span>
+              <span class="suite-card-tag">AI FinOps</span>
+            </div>
+            <span class="suite-card-desc">AI Agent &amp; MCP FinOps &middot; BigInt micro-USD &middot; Bloat X-Ray</span>
+          </a>
+          <a class="suite-card" href="https://ngrey9.github.io/pinfence/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">PinFence ↗</span>
+              <span class="suite-card-tag">MCP AppSec</span>
+            </div>
+            <span class="suite-card-desc">O(n) Tag-Block Unicode Decoder &amp; SHA-256 mcp.lock.json</span>
+          </a>
+          <div class="suite-card is-current" aria-current="page">
+            <div class="suite-card-top">
+              <span class="suite-card-name">HookGuard</span>
+              <span class="suite-card-tag">Active</span>
+            </div>
+            <span class="suite-card-desc">7 HMAC-SHA256 Schemes &middot; 20-&gt;100 Loopback Chaos Score</span>
+          </div>
+          <a class="suite-card" href="https://ngrey9.github.io/rowfence/" target="_blank" rel="noopener noreferrer">
+            <div class="suite-card-top">
+              <span class="suite-card-name">RowFence ↗</span>
+              <span class="suite-card-tag">Postgres RLS</span>
+            </div>
+            <span class="suite-card-desc">12 RLS Rules &middot; 4&times;4 Tenant Matrix &middot; Auto-Fix &amp; pgTAP</span>
+          </a>
+        </div>
+      </nav>
       <div>HookGuard v1.0.0 &middot; MIT Open Core &middot; Built by VeriStack Studio (NGrey9) &middot; Zero telemetry, 100% local execution.</div>
       <div class="footer-links">
         <a href="./privacy.html">Privacy Policy</a>
@@ -317,6 +372,7 @@
         <a href="./refund.html">Refund Policy</a>
         <a href="https://polar.sh/ngrey9-studio/portal" target="_blank" rel="noopener noreferrer">Polar Customer Portal</a>
         <a href="https://github.com/NGrey9/hookguard" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
       </div>
     </div>
   </footer>
